@@ -70,7 +70,7 @@ blockquote{margin:0;font-size:20px;line-height:1.5;max-width:56ch;padding:18px 2
 <body>
 <a class="skip" href="#main">Skip to the guide</a>
 <header class="wrap top">
-<div class="title-lockup"><p class="eyebrow">A field guide for sound-led stories</p><h1>Audio Terms <span>101</span></h1><p class="header-copy">Find the words for what you hear, explore quick sound sketches, and turn a creative instinct into a brief your audio team can use.</p><p class="entry-total" id="entry-total">Audio glossary</p></div>
+<div class="title-lockup"><p class="eyebrow">A field guide for sound-led stories</p><h1>Audio Terms <span>101</span></h1><p class="header-copy">Find the words for what you hear, explore quick sound examples, and turn a creative instinct into a brief your audio team can use.</p><p class="entry-total" id="entry-total">Audio glossary</p></div>
 </header>
 <div class="bar"><div class="wrap">
 <input id="q" type="search" placeholder="Try ducking, horror, riser, or a scene mood" aria-keyshortcuts="/" aria-label="Search the guide">
@@ -234,7 +234,7 @@ const LINKS = {"Harry Potter": ["wtHra9tFISY", "John Williams, official track"],
 const watch = t => `<a href="https://www.youtube.com/watch?v=${LINKS[t][0]}" target="_blank" rel="noopener" aria-label="Listen to ${t} on YouTube">YouTube</a><span class="src">${LINKS[t][1]}</span>`;
 const VS = [["Musical identity","Instrumental themes and motifs","Vocal OSTs and recurring themes"],["Emotional delivery","Often allows ambiguity and subtext","Often emphasizes emotional connection"],["Structure","Scene-specific cues","Song structures and instrumental cues"],["Character identity","Leitmotifs","Songs associated with characters or couples"],["Climax","Orchestral build, thematic resolution","Vocal chorus, emotional hook"],["Editing","Music follows dramatic beats","OST can connect montages and flashbacks"],["Audience memory","Recognizable themes","Recognizable songs, lyrics, singers"]];
 
-// Sounds are synthesized in the browser: no files, no licenses. They are sketches, not recordings.
+// Synthesized in the browser for terms that have no file in REAL. They are sketches, not recordings.
 let C, OUT;
 const hz = n => 440 * 2 ** ((n - 69) / 12);                       // MIDI note number to frequency
 const gain = (v, to = OUT) => { const g = C.createGain(); g.gain.value = v; g.connect(to); return g; };
@@ -432,6 +432,7 @@ function draw(data, heard) {
 function play(btn) {
   const same = playing === btn; stop(); if (same) return;
   const name = btn.dataset.s, label = document.getElementById("now");
+  document.querySelector(".player-tag").textContent = REAL[name] ? "Library sound" : "Synth sketch";
   if (REAL[name]) {
     file = new Audio(REAL[name]); playing = btn; btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-label", "Stop preview of " + name);
     label.textContent = name; dock.hidden = false; wave.hidden = true;
@@ -461,7 +462,7 @@ function genreExample(g){
 }
 const TABS = {
 start:["Start Here",`
-<div class="try"><h2>Start by listening</h2><p class="lead">Choose a sound to hear a short synthesized sketch—not a recording or a real instrument. Start at a comfortable volume; some examples are sharp or high-pitched.</p>${tiles([["Major / minor","Same chord, brighter then darker."],["Short strings (staccato)","Clipped and urgent."],["Long strings (legato)","Smooth and emotional."],["Riser","Tension climbing into a moment."],["Ducking","Music drops when someone speaks."],["Boing","The sound of comedy."]])}</div>
+<div class="try"><h2>Start by listening</h2><p class="lead">Choose a sound to hear a short example. Some come from sound libraries; the rest are synthesized sketches, not recordings or real instruments. Start at a comfortable volume; some examples are sharp or high-pitched.</p>${tiles([["Major / minor","Same chord, brighter then darker."],["Short strings (staccato)","Clipped and urgent."],["Long strings (legato)","Smooth and emotional."],["Riser","Tension climbing into a moment."],["Ducking","Music drops when someone speaks."],["Boing","The sound of comedy."]])}</div>
 <div class="group"><h2>Describe any sound in four ways</h2>${rows([["Genre","What style is it? Jazz, rock, electronic."],["Mood","How does it feel? Playful, tense, romantic."],["Function","What does it do in the scene? Chase, reveal, montage."],["Technique","How is the effect made? Ostinato, swell, staccato."]])}</div>
 `],
 music:["Music Terms",groups(MUSIC)],
